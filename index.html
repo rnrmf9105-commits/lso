@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYOND THE LIGHT — 빛 너머의 감각 | LUMINA ART LAB</title>
+  <meta name="description" content="루미나 아트랩 몰입형 미디어아트 특별전 BEYOND THE LIGHT — 빛 너머의 감각. 2027.03.01 – 05.31, 루미나 미디어아트센터(광주)">
+  <!-- Fonts: Montserrat(영문 타이틀) + Pretendard(국문) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+  <!-- =========================================================
+       [수정 가이드 01] HEADER (상단 고정 내비게이션 / GNB)
+       - 로고 텍스트나 메뉴 이름, 사전 예매 버튼 문구를 수정할 수 있습니다.
+  ========================================================= -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#top" class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#38D2D0" stroke-width="1.6" aria-hidden="true"><circle cx="14" cy="14" r="5"/><circle cx="14" cy="14" r="10" opacity=".5"/><path d="M1 14h26" opacity=".8"/></svg>
+        <span>BEYOND THE LIGHT</span>
+      </a>
+      <button type="button" class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="primaryNav">메뉴</button>
+      <nav class="gnb" id="primaryNav" aria-label="주요 메뉴">
+        <a href="#about" class="gnb__link" data-target="about">ABOUT</a>
+        <a href="#experience" class="gnb__link" data-target="experience">EXPERIENCE</a>
+        <a href="#gallery" class="gnb__link" data-target="gallery">GALLERY</a>
+        <a href="#film" class="gnb__link" data-target="film">FILM</a>
+        <a href="#ticket" class="gnb__link" data-target="ticket">TICKET</a>
+      </nav>
+      <button type="button" class="btn btn--outline js-open-booking">사전 예매 <span class="badge">20% OFF</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         [수정 가이드 02] SECTION 1. HERO (메인 비주얼 — 3D 입자 구체 & 빛의 궤적 모션 적용)
+         - Dribbble 3D Globe 레퍼런스 모션(회전하는 3D 빛 입자 구체, 빛의 아크 궤적, 외곽 글로우)이
+           .hero__canvas 위에서 실시간으로 작동합니다.
+         - 마우스를 움직이면 3D 빛 구체가 시선을 따라 기울어지며, 클릭 시 빛의 파동이 확산됩니다.
+         - 전시 타이틀, 부제, 일정 및 장소를 수정하려면 아래 텍스트를 변경하세요.
+    ========================================================= -->
+    <section id="top" class="hero" data-ripple="hero">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__globe-aura" aria-hidden="true"></div>
+      <div class="hero__horizon" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="eyebrow">LUMINA ART LAB · IMMERSIVE MEDIA ART</p>
+        <h1 class="hero__title">BEYOND<br>THE LIGHT</h1>
+        <p class="hero__sub">빛 너머의 감각</p>
+        <p class="hero__info">2027.03.01 — 05.31<span class="divider">|</span>루미나 미디어아트센터, 광주</p>
+        <div class="hero__actions">
+          <button type="button" class="btn btn--primary btn--lg js-open-booking">사전 예매하기</button>
+          <a href="#about" class="btn btn--ghost btn--lg">전시 소개 보기</a>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">SCROLL<span></span></div>
+    </section>
+
+    <!-- =========================================================
+         [수정 가이드 03] SECTION 2. ABOUT (전시 소개)
+         - 전시 세계관 소개 문구와 3대 테마 카드, 하단 인포그래픽 수치를 수정할 수 있습니다.
+         - 각 카드의 <img> src를 로컬 파일(예: images/미래적 빛의 유리 새싹.jpg)로 교체할 수 있습니다.
+    ========================================================= -->
+    <section id="about" class="section">
+      <div class="container reveal">
+        <div class="about__layout">
+          <div class="about__intro">
+            <p class="kicker">01 — ABOUT</p>
+            <h2 class="section-title">빛은 자연을 깨우고,<br>시간의 흔적을 지나<br><em>우리의 감정이 됩니다.</em></h2>
+            <p class="lead">하나의 빛이 자연을 깨우고, 시간의 흔적을 지나 감정의 색으로 피어납니다. 세 개의 공간을 잇는 빛의 여정을 만나보세요.</p>
+            <a class="about__more" href="#experience">전시 소개 보기 <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div class="theme-grid" aria-label="세 가지 전시 공간">
+            <a class="theme-card theme-card--nature" href="#zone-01" aria-label="ZONE 01 NATURE OF LIGHT 상세 보기">
+              <!-- 원본 로컬 경로: images/미래적 빛의 유리 새싹.jpg (아래 src만 바꾸면 바로 교체됩니다) -->
+              <img class="theme-card__image" src="images/미래적 빛의 유리 새싹.jpg" alt="에메랄드빛 숲과 빛의 흐름이 펼쳐지는 전시 장면" loading="lazy">
+              <span class="theme-card__content">
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 36V18"/><path d="M20 22c-8 0-12-6-12-14 8 0 12 6 12 14z"/><path d="M20 18c0-7 4-12 12-12 0 8-4 12-12 12z"/></svg>
+                <span class="theme-card__en">ZONE 01</span>
+                <strong class="theme-card__title">빛으로 깨어나는 자연</strong>
+                <span class="theme-card__desc">숲과 바다, 꽃을 따라 빛이 자연의 생명력을<br>  깨우고 새로운 풍경을 펼쳐냅니다.</span>
+              </span>
+              <span class="theme-card__arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a class="theme-card theme-card--time" href="#zone-02" aria-label="ZONE 02 FRAGMENTS OF TIME 상세 보기">
+              <!-- 원본 로컬 경로: images/2_시간.jpg -->
+              <img class="theme-card__image" src="images/2_시간.jpg" alt="겹겹이 흐르는 빛의 입자와 시간의 흔적을 표현한 전시 장면" loading="lazy">
+              <span class="theme-card__content">
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 10v10l7 5"/></svg>
+                <span class="theme-card__en">ZONE 02</span>
+                <strong class="theme-card__title">빛으로 쌓이는 시간</strong>
+                <span class="theme-card__desc">빛의 입자가 순간을 기억으로,<br> 기억을 새로운 시간으로 이어갑니다.</span>
+              </span>
+              <span class="theme-card__arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a class="theme-card theme-card--emotion" href="#zone-03" aria-label="ZONE 03 COLORS OF EMOTION 상세 보기">
+              <!-- 원본 로컬 경로: images/3_감정.jpg -->
+              <img class="theme-card__image" src="images/3_감정.jpg" alt="빛의 색채가 가득한 몰입형 공간과 관람객의 실루엣" loading="lazy">
+              <span class="theme-card__content">
+                <svg width="34" height="34" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="20" cy="20" r="4"/><circle cx="20" cy="20" r="10" opacity=".7"/><circle cx="20" cy="20" r="16" opacity=".4"/></svg>
+                <span class="theme-card__en">ZONE 03</span>
+                <strong class="theme-card__title">빛으로 깨어나는 감정</strong>
+                <span class="theme-card__desc">움직임에 반응하는 빛의 파동이<br> 감각과 감정을 깨웁니다</span>
+              </span>
+              <span class="theme-card__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 전시 핵심 인포그래픽 -->
+        <div class="stats">
+          <div class="stat"><strong class="c-cyan">3</strong><span>전시 ZONE</span></div>
+          <div class="stat"><strong class="c-violet">3</strong><span>자연 / 시간 / 감정의 빛</span></div>
+          <div class="stat"><strong>92<small>DAYS</small></strong><span>2027.03.01 — 05.31</span></div>
+          <div class="stat"><strong>10<small>—</small>19</strong><span>운영시간 (입장마감 18:00)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         [수정 가이드 04] SECTION 3. EXPERIENCE (3개 전시 ZONE 소개)
+         - ZONE 01 자연: 반딧불처럼 떠오르는 빛 / 마우스 바람에 쓸림 / 클릭하면 빛줄기가 가지처럼 자라 꽃이 핌
+         - ZONE 02 시간: 남는 잔상 / 시간차로 따라오는 4겹 레이어 / 클릭하면 '기억 조각'이 남음
+         - ZONE 03 감정: 오로라 빛 덩어리 / 마우스 속도에 따라 색 변화 / 클릭하면 물감처럼 번짐
+         - 왼쪽 세로선(journey): 스크롤에 따라 빛이 01 → 02 → 03 으로 흐릅니다.
+         - 각 카드 우측 공간 위에서 마우스를 움직이거나 클릭해 체험할 수 있습니다.
+    ========================================================= -->
+    <section id="experience" class="section experience">
+      <div class="experience__bg experience__bg--0 is-active" aria-hidden="true"></div>
+      <div class="experience__bg experience__bg--1" aria-hidden="true"></div>
+      <div class="experience__bg experience__bg--2" aria-hidden="true"></div>
+
+      <div class="container">
+        <!-- 스크롤에 따라 빛이 01 → 02 → 03 으로 흐르는 세로 여정선 (위치·동작은 script.js 2-2b 에서 자동 처리) -->
+        <div class="journey" aria-hidden="true">
+          <span class="journey__track"></span>
+          <span class="journey__fill"></span>
+          <span class="journey__head"></span>
+          <i class="journey__node journey__node--nature"></i>
+          <i class="journey__node journey__node--time"></i>
+          <i class="journey__node journey__node--emotion"></i>
+        </div>
+        <div class="section-head reveal">
+          <div>
+            <p class="kicker">02 — EXPERIENCE</p>
+            <h2 class="section-title">세 개의 빛, 세 개의 공간</h2>
+          </div>
+          <p class="zone-counter">ZONE <span id="zoneNum">01</span> / 03</p>
+        </div>
+
+        <!-- ZONE 01: 빛 입자의 생성과 확산 -->
+        <article class="zone" id="zone-01" data-zone="0">
+          <div class="zone__text reveal">
+            <p class="zone__num zone__num--nature">01</p>
+            <p class="zone__en">NATURE OF LIGHT</p>
+            <h3 class="zone__ko c-nature">빛으로 깨어나는 자연</h3>
+            <p class="zone__desc">에메랄드빛 숲과 푸른 바다, 빛으로 피어나는 꽃을 따라 자연의 생명력과 빛의 흐름을 경험합니다.</p>
+          </div>
+          <div class="zone__visual zone__visual--nature" data-zone-motion="nature">
+            <canvas class="zone__canvas zone__canvas--nature" aria-hidden="true"></canvas>
+            <p class="zone__label">ZONE 01 · NATURE OF LIGHT</p>
+          </div>
+        </article>
+
+        <!-- ZONE 02: 빛의 중첩과 잔상 -->
+        <article class="zone zone--reverse" id="zone-02" data-zone="1">
+          <div class="zone__text reveal">
+            <p class="zone__num zone__num--time">02</p>
+            <p class="zone__en">FRAGMENTS OF TIME</p>
+            <h3 class="zone__ko c-time">반복되고 어긋나는 시간의 레이어</h3>
+            <p class="zone__desc">같은 빛이 서로 다른 속도로 반복되고 어긋나며 투명한 층을 만듭니다. 잔상과 궤적 사이를 통과하며 순간이 기억으로 쌓이는 시간을 경험합니다.</p>
+          </div>
+          <div class="zone__visual zone__visual--time" data-zone-motion="time">
+            <canvas class="zone__canvas zone__canvas--time" aria-hidden="true"></canvas>
+            <p class="zone__label">ZONE 02 · FRAGMENTS OF TIME</p>
+          </div>
+        </article>
+
+        <!-- ZONE 03: 스펙트럼 컬러 파동 & 원형 확산 인터랙션 -->
+        <article class="zone" id="zone-03" data-zone="2">
+          <div class="zone__text reveal">
+            <p class="zone__num zone__num--emotion">03</p>
+            <p class="zone__en">COLORS OF EMOTION</p>
+            <h3 class="zone__ko c-cyan-light">움직임에 피어나는 감정의 색</h3>
+            <p class="zone__desc">손짓과 움직임에 반응해 다채로운 컬러 파동이 공간 전체로 번지며, 관람객의 감각을 새로운 차원으로 이끕니다.</p>
+          </div>
+          <div class="zone__visual zone__visual--emotion" data-ripple="zone">
+            <div class="parallax parallax--spectrum" aria-hidden="true"></div>
+            <canvas class="zone__canvas" aria-hidden="true"></canvas>
+            <p class="zone__label">ZONE 03 · COLORS OF EMOTION</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         [수정 가이드 05] SECTION 4. GALLERY (전시 갤러리)
+         - PC 화면에서 항상 가로 3열(3개씩)로 빈공간 없이 꽉 차게 정렬됩니다.
+         - 카테고리 필터(전체 / 자연 / 시간 / 감정) 클릭 시 해당 3개 카드가 1행 3열로 빈틈없이 재배치됩니다.
+         - 실제 작품 사진으로 교체하려면 각 .tile__art 안의 <img> 태그 src="images/파일명.jpg" 경로만 바꾸세요.
+    ========================================================= -->
+    <section id="gallery" class="section">
+      <div class="container reveal">
+        <div class="section-head">
+          <div>
+            <p class="kicker">03 — GALLERY</p>
+            <h2 class="section-title">전시 갤러리</h2>
+          </div>
+          <div class="filters" role="group" aria-label="카테고리 필터">
+            <button type="button" class="pill is-active" data-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="pill" data-filter="nature" aria-pressed="false">빛의 자연</button>
+            <button type="button" class="pill" data-filter="time" aria-pressed="false">시간의 잔상</button>
+            <button type="button" class="pill" data-filter="emotion" aria-pressed="false">감정의 색</button>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- [1행 1열] 빛의 자연 01 -->
+          <button type="button" class="tile" data-cat="nature" data-title="빛의 자연 01 — 입자의 시작" data-desc="작은 빛의 입자들이 모여들고 퍼지며 공간을 깨우는 ZONE 01 대표 장면">
+            <span class="tile__art art-n1">
+              <img src="images/nature-01.png" alt="빛의 자연 01" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-nature">ZONE 01 · NATURE OF LIGHT</em>빛의 자연 01</span>
+          </button>
+
+          <!-- [1행 2열] 시간의 잔상 01 -->
+          <button type="button" class="tile" data-cat="time" data-title="시간의 잔상 01 — 겹쳐지는 순간" data-desc="반투명한 빛의 기둥 사이로 과거와 현재의 흔적이 겹쳐지는 ZONE 02 공간 연출">
+            <span class="tile__art art-t1">
+              <img src="images/time-1.png" alt="시간의 잔상 01" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-time">ZONE 02 · FRAGMENTS OF TIME</em>시간의 잔상 01</span>
+          </button>
+
+          <!-- [1행 3열] 감정의 색 01 -->
+          <button type="button" class="tile" data-cat="emotion" data-title="감정의 색 01 — 파동의 공명" data-desc="관람객의 손짓과 움직임에 따라 스펙트럼 파동이 공간 전체로 번지는 ZONE 03 인터랙션">
+            <span class="tile__art art-e1">
+              <img src="images/EMOTION-01.png" alt="감정의 색 01" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-cyan-light">ZONE 03 · COLORS OF EMOTION</em>감정의 색 01</span>
+          </button>
+
+          <!-- [2행 1열] 빛의 자연 02 -->
+          <button type="button" class="tile" data-cat="nature" data-title="빛의 자연 02 — 파동의 확장" data-desc="푸른 입자들이 유기적인 파동으로 이어지는 몰입형 미디어아트">
+            <span class="tile__art art-n2">
+              <img src="images/nature-02.png" alt="빛의 자연 02" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-nature">ZONE 01 · NATURE OF LIGHT</em>빛의 자연 02</span>
+          </button>
+
+          <!-- [2행 2열] 시간의 잔상 02 -->
+          <button type="button" class="tile" data-cat="time" data-title="시간의 잔상 02 — 교차하는 흐름" data-desc="시안과 바이올렛 빛의 선이 공간의 원근을 재구성하는 추상 입자 아트워크">
+            <span class="tile__art art-t2">
+              <img src="images/time-02.png" alt="시간의 잔상 02" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-time">ZONE 02 · FRAGMENTS OF TIME</em>시간의 잔상 02</span>
+          </button>
+
+          <!-- [2행 3열] 감정의 색 02 -->
+          <button type="button" class="tile" data-cat="emotion" data-title="감정의 색 02 — 색채의 확산" data-desc="마젠타, 시안, 앰버 컬러가 관람객의 체온과 동선에 반응해 피어나는 감성 공간">
+            <span class="tile__art art-e2">
+              <img src="images/EMOTION-2.jpg" alt="감정의 색 02" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-cyan-light">ZONE 03 · COLORS OF EMOTION</em>감정의 색 02</span>
+          </button>
+
+          <!-- [3행 1열] 빛의 자연 03 -->
+          <button type="button" class="tile" data-cat="nature" data-title="빛의 자연 03 — 빛의 확장" data-desc="빛의 흐름이 넓게 퍼지며 새로운 공간을 여는 장면">
+            <span class="tile__art art-n3">
+              <img src="images/nature-03.jpg" alt="빛의 풍경 03" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-nature">ZONE 01 · NATURE OF LIGHT</em>빛의 자연 03</span>
+          </button>
+
+          <!-- [3행 2열] 시간의 잔상 03 -->
+          <button type="button" class="tile" data-cat="time" data-title="시간의 잔상 03 — 빛의 흔적" data-desc="수천 개의 빛 입자가 중심점으로 수렴하며 시간의 흐름을 체감하게 하는 터널">
+            <span class="tile__art art-t3">
+              <img src="images/time-3.png" alt="시간의 잔상 03" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-time">ZONE 02 · FRAGMENTS OF TIME</em>시간의 잔상 03</span>
+          </button>
+
+          <!-- [3행 3열] 감정의 색 03 -->
+          <button type="button" class="tile" data-cat="emotion" data-title="감정의 색 03 — 내면의 공명" data-desc="관람객이 작품의 중심에 서서 자신만의 색과 감정을 발견하는 하이라이트 룸">
+            <span class="tile__art art-e3">
+              <img src="images/EMOTION-03.jpeg" alt="감정의 색 03" loading="lazy">
+            </span>
+            <span class="tile__cap"><em class="c-cyan-light">ZONE 03 · COLORS OF EMOTION</em>감정의 색 03</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         [수정 가이드 06] SECTION 5. FILM ARCHIVE
+         - 세 영상의 원본 화면 비율을 살린 3열 아카이브
+         - 로컬 파일(video/brand-film.mp4) 교체 시 <source src="..."> 경로만 바꾸세요.
+    ========================================================= -->
+    <section id="film" class="section film film-archive">
+      <div class="container reveal">
+        <div class="film-archive__heading">
+          <p class="kicker">04 — FILM ARCHIVE</p>
+          <h2 class="film-archive__title">BEYOND THE LIGHT FILMS</h2>
+          <p class="film-archive__subtitle">빛이 만드는 새로운 세계를 만나보세요</p>
+        </div>
+
+        <div class="film-archive-grid">
+          <article class="film-archive-card film-archive-card--portrait">
+            <div class="film-archive-card__media film-archive-card__media--teaser">
+              <video controls playsinline preload="metadata" poster="images/teaser.jpg" aria-label="BEYOND THE LIGHT 티저 영상">
+                <source src="video/teaser-film.mp4" type="video/mp4">
+                브라우저가 동영상 재생을 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="film-archive-card__copy">
+              <p class="film-archive-card__eyebrow">TEASER FILM</p>
+              <h3>티저 영상</h3>
+              <p>새로운 세계의 티저</p>
+            </div>
+          </article>
+
+          <article class="film-archive-card film-archive-card--landscape">
+            <div class="film-archive-card__media film-archive-card__media--brand">
+              <!-- 로컬 파일 교체 시 src="video/brand-film.mp4" 로 변경 -->
+              <video controls playsinline preload="metadata" poster="images/brand-film.jpg" aria-label="BEYOND THE LIGHT 브랜드 필름">
+                <source src="video/brand-film.mp4" type="video/mp4">
+                브라우저가 동영상 재생을 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="film-archive-card__copy">
+              <p class="film-archive-card__eyebrow">BRAND FILM</p>
+              <h3>브랜드 필름</h3>
+              <p>원형빛을 따라 자연과 시간, 감정의 세계를 통과하는 빛의 여정.</p>
+            </div>
+          </article>
+
+          <article class="film-archive-card film-archive-card--portrait">
+            <div class="film-archive-card__media film-archive-card__media--experience">
+              <video controls playsinline preload="metadata" poster="images/archive.png" aria-label="BEYOND THE LIGHT 체험 영상">
+                <source src="video/archive.mp4" type="video/mp4">
+                브라우저가 동영상 재생을 지원하지 않습니다.
+              </video>
+            </div>
+            <div class="film-archive-card__copy">
+              <p class="film-archive-card__eyebrow">EXPERIENCE FILM</p>
+              <h3>체험 영상</h3>
+              <p>움직임 반응 체험</p>
+            </div>
+          </article>
+붙여넣기 전 확인할 것
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         [수정 가이드 07] SECTION 6. TICKET (관람 및 예매 안내)
+         - 전시 기간, 운영시간, 휴관일, 관람 요금을 수정할 수 있습니다.
+    ========================================================= -->
+    <section id="ticket" class="section ticket">
+      <div class="container reveal">
+        <p class="kicker">05 — TICKET</p>
+        <h2 class="section-title">관람 및 예매 안내</h2>
+
+        <div class="ticket__grid">
+          <div class="info-card">
+            <dl>
+              <div><dt>PERIOD</dt><dd>2027.03.01 — 05.31<small>월요일 휴관 기준 마지막 관람 가능일은 05.30(일)</small></dd></div>
+              <div><dt>HOURS</dt><dd>10:00 — 19:00<small>입장 마감 18:00</small></dd></div>
+              <div><dt>CLOSED</dt><dd>매주 월요일 휴관<small>공휴일 정상 운영</small></dd></div>
+              <div><dt>VENUE</dt><dd>광주 · 세부 장소 공개 예정</dd></div>
+            </dl>
+          </div>
+          <div class="price-card">
+            <p class="label">ADMISSION</p>
+            <div class="price-row price-row--main">
+              <div><strong>일반</strong><s>20,000원</s></div>
+              <div class="price-row__right"><span class="badge badge--lg">사전 예매 20%</span><b>16,000<small>원</small></b></div>
+            </div>
+            <div class="price-row">
+              <strong>청소년</strong>
+              <b class="price-sm">15,000<small>원</small></b>
+            </div>
+            <button type="button" class="btn btn--primary btn--block js-open-booking">사전 예매하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BOTTOM RESERVATION BAR ================= -->
+    <section class="reservation-strip" id="reservation" aria-labelledby="reservationTitle">
+      <div class="reservation-strip__inner">
+        <div class="reservation-strip__intro">
+          <p class="reservation-strip__eyebrow">BOOK YOUR EXPERIENCE</p>
+          <h2 id="reservationTitle">RESERVATION</h2>
+          <p>지금, 빛의 세계를 예약하세요.</p>
+        </div>
+        <button type="button" class="reservation-choice js-open-booking" data-focus-target="date" aria-label="관람 날짜 선택하기. 예매 창 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+          <span><small>관람 날짜</small><strong>날짜 선택</strong></span><i aria-hidden="true">⌄</i>
+        </button>
+        <button type="button" class="reservation-choice js-open-booking" data-focus-target="time" aria-label="회차 선택하기. 예매 창 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span><small>관람 시간</small><strong>회차 선택</strong></span><i aria-hidden="true">⌄</i>
+        </button>
+        <button type="button" class="reservation-choice js-open-booking" data-focus-target="people" aria-label="관람 인원 선택하기. 예매 창 열기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5A5.5 5.5 0 0 1 8 13h2a5.5 5.5 0 0 1 5.5 5.5V20M16 5.5a3.5 3.5 0 0 1 0 6.8M17 14a5 5 0 0 1 4.5 5v1"/></svg>
+          <span><small>관람 인원</small><strong>인원 선택</strong></span><i aria-hidden="true">⌄</i>
+        </button>
+        <button type="button" class="reservation-submit js-open-booking">예매하기 <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="reservation-strip__hint">날짜·회차·인원을 선택하면 금액을 확인할 수 있습니다. 현재는 화면 시연용이며 실제 예약·결제는 진행되지 않습니다.</p>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       [수정 가이드 08] FOOTER (하단 정보)
+  ========================================================= -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__info">
+        <strong>LUMINA ART LAB</strong>
+        <span>주최·발주 LUMINA ART LAB</span>
+        <span>광주 · 세부 장소 공개 예정 (기획 단계 정보)</span>
+        <div class="footer__links"><span>이용약관 · 공개 준비 중</span><span class="strong">개인정보처리방침 · 공개 준비 중</span></div>
+      </div>
+      <div class="sns"><span class="footer__channel-note">공식 SNS 채널 공개 예정</span></div>
+    </div>
+    <p class="copyright">© 2027 LUMINA ART LAB. BEYOND THE LIGHT.</p>
+  </footer>
+
+  <!-- ================= FLOATING QUICK CTA ================= -->
+  <button type="button" class="fab js-open-booking" id="fab">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V6a1 1 0 011-1h16a1 1 0 011 1v3a3 3 0 000 6v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3a3 3 0 000-6z"/></svg>
+    사전 예매 20% 할인
+  </button>
+
+  <!-- ================= LIGHTBOX MODAL (갤러리 확대 보기) ================= -->
+  <div class="modal lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="lightbox__box">
+      <div class="lightbox__art" id="lbArt"></div>
+      <div class="lightbox__text">
+        <span class="lightbox__zone" id="lbZone"></span>
+        <h3 id="lbTitle"></h3>
+        <p id="lbDesc"></p>
+        <div class="lightbox__nav">
+          <button type="button" class="circle-btn" id="lbPrev" aria-label="이전 작품">‹</button>
+          <button type="button" class="circle-btn" id="lbNext" aria-label="다음 작품">›</button>
+        </div>
+      </div>
+      <button type="button" class="close-btn" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </div>
+
+  <!-- ================= BOOKING MODAL (시연용 사전 예매) ================= -->
+  <div class="modal booking" id="booking" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="booking__box">
+      <div class="booking__head">
+        <div><p class="kicker kicker--sm">EARLY BIRD · 시연용</p><h3 id="bkTitle">사전 예매</h3></div>
+        <button type="button" class="close-btn close-btn--line" data-close aria-label="닫기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <form class="booking__form" id="bookingForm" novalidate>
+        <div class="field">
+          <label for="bkDate">관람일</label>
+          <input type="date" id="bkDate" min="2027-03-01" max="2027-05-31" required>
+          <span class="field__msg" id="dateMsg">전시 기간 2027.03.01 — 05.31 · 매주 월요일 휴관(공휴일 제외)</span>
+        </div>
+
+        <div class="field">
+          <span class="field__label">회차</span>
+          <div class="slots" id="slots" role="group" aria-label="회차 선택">
+            <button type="button" class="slot" data-slot="10:00" aria-pressed="false">10:00</button>
+            <button type="button" class="slot" data-slot="11:00" aria-pressed="false">11:00</button>
+            <button type="button" class="slot" data-slot="12:00" aria-pressed="false">12:00</button>
+            <button type="button" class="slot" data-slot="13:00" aria-pressed="false">13:00</button>
+            <button type="button" class="slot" data-slot="14:00" aria-pressed="false">14:00</button>
+            <button type="button" class="slot" data-slot="15:00" aria-pressed="false">15:00</button>
+            <button type="button" class="slot" data-slot="16:00" aria-pressed="false">16:00</button>
+            <button type="button" class="slot" data-slot="17:00" aria-pressed="false">17:00</button>
+            <button type="button" class="slot" data-slot="18:00" aria-pressed="false">18:00</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label">인원</span>
+          <div class="counter-row">
+            <div><strong>일반</strong><small><s>20,000원</s> → 16,000원 (사전 예매 20% 할인)</small></div>
+            <div class="counter" data-type="adult">
+              <button type="button" class="circle-btn" data-step="-1" aria-label="일반 인원 줄이기">−</button>
+              <output id="adultCount">1</output>
+              <button type="button" class="circle-btn" data-step="1" aria-label="일반 인원 늘리기">+</button>
+            </div>
+          </div>
+          <div class="counter-row">
+            <div><strong>청소년</strong><small>15,000원</small></div>
+            <div class="counter" data-type="youth">
+              <button type="button" class="circle-btn" data-step="-1" aria-label="청소년 인원 줄이기">−</button>
+              <output id="youthCount">0</output>
+              <button type="button" class="circle-btn" data-step="1" aria-label="청소년 인원 늘리기">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary">
+          <div><span>정가 합계</span><span id="listTotal">20,000원</span></div>
+          <div class="summary__discount"><span>사전 예매 할인</span><span id="discount">−4,000원</span></div>
+          <div class="summary__total"><span>결제 예정 금액</span><b id="payTotal">16,000<small>원</small></b></div>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block" id="submitBtn" disabled>예매하기</button>
+        <p class="booking__notice">시연용 예매 화면으로 실제 결제가 진행되지 않습니다.</p>
+      </form>
+
+      <div class="booking__done" id="bookingDone" hidden>
+        <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#38D2D0" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+        <h4>예매 시뮬레이션이 완료되었습니다</h4>
+        <p id="doneSummary"></p>
+        <p class="done-price" id="donePrice"></p>
+        <button type="button" class="btn btn--ghost" id="resetBooking">다시 예매하기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
